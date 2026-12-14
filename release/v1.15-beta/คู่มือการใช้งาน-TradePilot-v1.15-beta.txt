@@ -1,0 +1,108 @@
+# คู่มือการใช้งาน — TradePilot v1.15 Beta
+
+> ⚠️ **เวอร์ชันนี้เป็น Beta (ขั้นทดสอบ)** — แนะนำให้ทดลองบนบัญชี Demo ก่อนใช้งานจริง
+
+## วิธีติดตั้ง (MT5)
+
+1. ปิด MT5
+2. คัดลอกไฟล์ `TradePilot_v1.15.ex5` ไปวางที่ `MQL5/Experts/`
+3. คัดลอกไฟล์ set (`.set`) ไปวางที่ `MQL5/Presets/`
+4. เปิด MT5 → ลาก TradePilot ลงกราฟ XAUUSD → กด "Allow Algo Trading"
+
+## การโหลด set-file (ระดับความเสี่ยง)
+
+กด `F7` (Properties) → ปุ่ม `Load` → เลือกไฟล์ `.set`
+
+| ไฟล์ | Lot เริ่มต้น | ระดับความเสี่ยง |
+|---|---|---|
+| TradePilot_v1.15_lot001.set | 0.01 | ต่ำ (ค่าเริ่มต้น) |
+| TradePilot_v1.15_lot003.set | 0.03 | กลาง (แนะนำ) |
+| TradePilot_v1.15_lot005.set | 0.05 | สูง |
+| TradePilot_v1.15_lot007.set | 0.07 | สูงมาก (ไม่แนะนำ) |
+
+## การตั้งค่าที่สำคัญ
+
+### 1. Lot และการจัดการไม้
+- `InpFixedLot` — ขนาด lot ไม้แรก (0.01 / 0.03 / 0.05 / 0.07)
+- `InpMaxGridLevels` — จำนวนไม้สูงสุดต่อรอบ (สูงสุด 5)
+- `InpMartingaleLotMult` — ตัวคูณ lot ของไม้ถัดไป (สูงสุด 2.0)
+- `InpGridSpacingPips` — ระยะห่างระหว่างไม้ (จุด)
+- `InpBasketTakeProfitUsd` — กำไรรวม (USD) ที่ปิดทั้งรอบ
+
+### 2. กำไร/ขาดทุนรายวัน (หยุดอัตโนมัติ)
+- `InpUseDailyProfitTarget` — เปิดใช้กำไรเป้ารายวัน
+- `InpDailyProfitTargetUSD` — กำไรถึงค่านี้ (USD) → หยุดเปิดไม้ใหม่รอวันใหม่
+- `InpUseDailyDDLimit` — เปิดใช้จุดตัดขาดทุนรายวัน
+- `InpDailyDDLimitPct` — DD% ถึงค่านี้ → ปิดหมด + หยุดทั้งวัน
+
+### 3. กรองข่าว (หลบข่าวสำคัญ)
+- `InpEnableNewsFilter` — เปิดหลบข่าว (default เปิด)
+- `InpNewsMinImpact` — ระดับข่าวขั้นต่ำที่หลบ (1=Low 2=Medium 3=High)
+
+### 4. กำหนดวัน/เวลาเทรด
+- `InpUseTradingSession` — เปิดกำหนดเวลา
+- `InpTradeStartTime` / `InpTradeEndTime` — เวลาเริ่ม/จบ
+- `InpTradeDays` — วันเทรด (1=จันทร์ … 5=ศุกร์)
+- `InpStopNewCycleFriday` — หยุดเปิดไม้ใหม่วันศุกร์หลังเวลาที่ตั้ง
+
+### 5. ปุ่มปิดคำสั่ง (บน Dashboard)
+- ปุ่ม `Close Buy` / `Close Sell` / `Close All` — กดครั้งแรกจะขึ้น `Confirm…` (สีแดง) ให้กดยืนยันอีกครั้งภายใน 10 วินาที
+
+### 6. AI Advisory (ตัวเลือกเสริม — ปิดโดยค่าเริ่มต้น)
+⚠️ **คำเตือน: การเปิดใช้ AI มีความเสี่ยงที่ AI จะปรับค่าพารามิเตอร์เอง ผู้ใช้/เจ้าของต้องรับความเสี่ยงเพิ่มนี้เอง**
+
+- `InpUseAI` — เปิดใช้ AI Advisory (default ปิด = ทำงานตามค่าเดิม 100%)
+- `InpAIProvider` / `InpAIEndpoint` / `InpAIModel` — ผู้ให้บริการ AI (รองรับ OpenAI-compatible เช่น Claude / OpenAI / DeepSeek / Gemini)
+- `InpAIKey` — ใส่ API key ของผู้ใช้เอง (ผู้ใช้จ่ายค่า token เอง)
+- `InpAIMode` — โหมดการทำงาน:
+  - `DISPLAY` — แสดงค่าที่ AI แนะนำบน dashboard (ผู้ใช้ตั้งเอง)
+  - `AUTO` — EA ใช้ค่าที่ AI แนะนำอัตโนมัติ (มีความเสี่ยงสูง)
+- AI แนะนำค่าได้: SL / TP / lot / grid spacing / basket TP / จำนวนไม้ / martingale / โหมดเข้าไม้
+- `=== AI Adjustable Bounds ===` — ผู้ใช้กำหนดกรอบ Min/Max ที่ให้ AI ปรับได้เอง (AI ปรับได้แค่ในกรอบนี้)
+
+### 7. AI Risk Status (ใหม่ใน v1.15 — ปิดโดยค่าเริ่มต้น)
+
+AI วิเคราะห์ **สถานะความเสี่ยง** ของการเทรดปัจจุบัน แล้วแจ้งผู้ใช้ผ่าน Dashboard + Alert + Telegram
+(เฉพาะเมื่อสภาวะตลาด Regime เปลี่ยน)
+
+**AI จะแจ้ง 3 ระดับ:**
+- 🟢 `RUN_SAFE` — ความเสี่ยงต่ำ รันต่อได้
+- 🟡 `CAUTION` — ความเสี่ยงปานกลาง เฝ้าระวัง
+- 🔴 `PAUSE_WATCH` — ความเสี่ยงสูง ควรหยุดดูกราฟก่อน
+
+**AI จะบอกกิจกรรมของออเดอร์:**
+- `NORMAL` — เทรดปกติ
+- `RECOVERY` — กำลัง recovery (แก้ไข)
+- `FLAT` — ไม่มีไม้เปิด
+
+> หมายเหตุ: AI Risk Status **ไม่แนะนำ buy/sell หรือจุดเข้า** และวิเคราะห์ตามทิศทางที่ EA เทรดอยู่เสมอ (ไม่ขัดแย้งกับ EA)
+
+**การตั้งค่า:**
+- `InpAIStatusEnable` — เปิดใช้ AI Risk Status (default ปิด)
+- ใช้ API key / provider / endpoint / model ร่วมกับ AI Advisory (`InpAIKey` ฯลฯ)
+- Telegram (ตัวเลือก): ต้องใส่ bot token + chat_id เอง
+  - `InpTgBotToken` — token ของ bot (สร้างจาก @BotFather)
+  - `InpTgChatId` — chat ID ที่ต้องการให้แจ้ง (เช่น ID ส่วนตัวหรือกลุ่ม)
+  - ⚠️ ต้องเพิ่ม URL `https://api.telegram.org` ใน MT5: Tools → Options → Expert Advisors → "Allow WebRequest for listed URL"
+
+## หน้า Dashboard (มุมซ้ายบนกราฟ)
+
+| บรรทัด | ความหมาย |
+|---|---|
+| ชื่อ (ฟ้า) | `TradePilot \| XAUUSD` |
+| ยอดเงิน | Balance / Equity |
+| กำไร/ขาดทุน | Floating P/L / Current DD |
+| ตำแหน่ง | จำนวน position ที่เปิดอยู่ |
+| สภาวะตลาด | Regime (TREND / RANGE / FLAT) |
+| เวลาเทรด | Session ON/OFF |
+| วันเทรด | วันนี้เทรดได้หรือไม่ |
+| ข่าว | จำนวนข่าววันนี้ + ข่าวถัดไป |
+| วันศุกร์ | กฎหยุดวันศุกร์ ON/OFF |
+| กำไรรายวัน | กำไรวันนี้ / เป้า |
+| DD รายวัน | DD วันนี้ / ลิมิต |
+| AI Risk (ใหม่) | สถานะความเสี่ยงจาก AI (ถ้าเปิดใช้) |
+| License | สถานะการอนุมัติ |
+
+## คำเตือนความเสี่ยง
+
+การเทรดมีความเสี่ยงสูง ผู้ใช้งานรับความเสี่ยงเองทั้งหมด ผลลัพธ์ในอดีตไม่ได้การันตีผลลัพธ์ในอนาคต

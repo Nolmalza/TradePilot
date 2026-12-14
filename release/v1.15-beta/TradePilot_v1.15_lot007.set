@@ -1,0 +1,13 @@
+; TradePilot v1.15 Beta — Lot 0.07 (ความเสี่ยงสูงมาก / ไม่แนะนำ)
+InpFixedLot=0.07
+InpMaxRiskPercent=1.0
+InpSlAtrMult=2.5
+InpTpAtrMult=1.5
+InpEntryConfirmMode=3
+InpMaxGridLevels=5
+InpMartingaleLotMult=1.8
+InpGridSpacingPips=150
+InpBasketTakeProfitUsd=31.0
+InpUseAI=false
+InpAIStatusEnable=false
+InpAllowTester=false
