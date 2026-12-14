@@ -1,0 +1,16 @@
+{
+  "name": "TradePilot — EA เทรดทองคำอัตโนมัติ",
+  "short_name": "TradePilot",
+  "description": "EA สำหรับ MetaTrader 5 เทรด XAUUSD อัตโนมัติ พร้อม AI Advisory และระบบจัดการความเสี่ยง",
+  "start_url": "/TradePilot/",
+  "scope": "/TradePilot/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0d0f",
+  "theme_color": "#0c0d0f",
+  "lang": "th",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
