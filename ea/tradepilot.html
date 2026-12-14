@@ -58,10 +58,11 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px;transition:.18s}
   .card:hover{border-color:var(--line2);transform:translateY(-2px);background:var(--panel2)}
-  .card .ic{width:42px;height:42px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
-  .card h3{font-size:15.5px;font-weight:600;margin-bottom:7px}
-  .card p{color:var(--muted);font-size:14px}
+  .card .ic{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,rgba(212,160,23,.14),rgba(212,160,23,.05));border:1px solid var(--line2);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .card .ic svg{width:30px;height:30px;stroke:var(--gold-soft);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:16px;font-weight:600;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px;line-height:1.6}
 
   .dash-wrap{display:flex;justify-content:center;margin-top:8px}
   .dash{background:#0e0f12;border:1px solid var(--line2);border-radius:14px;width:100%;max-width:520px;overflow:hidden;
@@ -132,10 +133,6 @@
       <div>
         <h1>เทรดทองคำอัตโนมัติ<br><span class="grad">ด้วย AI ช่วยวิเคราะห์</span></h1>
         <p class="tagline">EA สำหรับ XAUUSD เทรดได้ทั้งตลาดเทรนด์และไซด์เวย์ พร้อม Dashboard เรียลไทม์ ระบบกรองข่าว และระบบจัดการความเสี่ยงอัตโนมัติ</p>
-        <div class="cta-row">
-          <a class="cta" href="#download">↓ ดาวน์โหลด EA</a>
-          <a class="cta sec" href="#install">วิธีติดตั้ง</a>
-        </div>
       </div>
       <div class="chart">
         <div class="head"><span class="sym">XAUUSD</span><span class="px">2,930.41</span><span class="tag">M5</span></div>
@@ -170,12 +167,12 @@
     <h2>จุดเด่นของ TradePilot</h2>
     <p class="sub">ออกแบบมาเพื่อเทรดทองคำ (XAUUSD) โดยเฉพาะ พร้อมระบบช่วยตัดสินใจและจัดการความเสี่ยงครบ</p>
     <div class="grid">
-      <div class="card"><div class="ic">📈</div><h3>เทรดได้ทั้ง 2 สภาพตลาด</h3><p>ตรวจจับสภาวะตลาดอัตโนมัติ เทรดได้ทั้งเทรนด์และไซด์เวย์ ไม่ต้องปรับเอง</p></div>
-      <div class="card"><div class="ic">🤖</div><h3>AI Advisory (เลือกเปิดได้)</h3><p>AI วิเคราะห์กราฟและแนะนำค่า SL/TP/lot ปิดโดยค่าเริ่มต้น</p></div>
-      <div class="card"><div class="ic">🖥️</div><h3>Dashboard เรียลไทม์</h3><p>แสดงยอดเงิน กำไร/ขาดทุน สภาพตลาด สถานะข่าว บนกราฟโดยตรง</p></div>
-      <div class="card"><div class="ic">🛡️</div><h3>จัดการความเสี่ยง</h3><p>SL ทุกไม้ จำกัดจำนวนไม้ กำไรเป้า / จุดตัดขาดทุนรายวัน</p></div>
-      <div class="card"><div class="ic">📰</div><h3>กรองข่าวสำคัญ</h3><p>หลบช่วงข่าวแรงอัตโนมัติ ลดความผันผวนที่ไม่จำเป็น</p></div>
-      <div class="card"><div class="ic">⏰</div><h3>กำหนดวัน/เวลาเทรด</h3><p>เลือกวันและช่วงเวลาที่อยากให้ EA เทรดได้อิสระ</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 4v11M17 7v8"/><rect x="4" y="9" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/></svg></div><h3>เทรดได้ทั้ง 2 สภาพตลาด</h3><p>ตรวจจับสภาวะตลาด H1 อัตโนมัติ แยก TREND / RANGE / FLAT แล้วเลือกกลยุทธ์ให้เข้ากับแต่ละสภาวะ ไม่ต้องปรับเองเมื่อตลาดเปลี่ยน</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 12h6M12 9v6"/><path d="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2"/></svg></div><h3>AI Advisory (เลือกเปิดได้)</h3><p>AI วิเคราะห์กราฟ OHLC + indicator แล้วแนะนำค่า SL / TP / lot ภายในกรอบที่ผู้ใช้กำหนด (ปิดโดยค่าเริ่มต้น ทำงานเหมือนเดิม 100%)</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 13h7"/></svg></div><h3>Dashboard เรียลไทม์</h3><p>แสดง Balance/Equity, กำไร-ขาดทุนลอยตัว, DD, จำนวนไม้, สภาพตลาด, ข่าวถัดไป และสถานะ AI บนกราฟโดยตรง ไม่ต้องเปิดหน้าอื่น</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>จัดการความเสี่ยง</h3><p>SL ทุกไม้ · จำกัดจำนวนไม้ 5 ระดับ · กำไรเป้ารวม (Basket TP) · จุดตัดขาดทุนรายวัน (Daily DD) หยุดอัตโนมัติ</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H4z"/><path d="M17 8h3v9a2 2 0 01-2 2"/><path d="M7 9h5M7 13h5M7 17h3"/></svg></div><h3>กรองข่าวสำคัญ</h3><p>หลบช่วงข่าวแรง (NFP / CPI / FOMC) อัตโนมัติตามระดับผลกระทบที่ตั้ง ลดความผันผวนจากข่าวที่ไม่จำเป็น</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg></div><h3>กำหนดวัน/เวลาเทรด</h3><p>เลือกวันเทรด (จันทร์–ศุกร์) และช่วงเวลาได้อิสระ พร้อมกฎหยุดเปิดไม้ใหม่วันศุกร์หลังเวลาที่ตั้ง</p></div>
     </div>
   </div>
 </section>
