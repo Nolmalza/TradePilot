@@ -1,0 +1,10 @@
+; TradePilot v1.14 — Lot 0.03 (ความเสี่ยงกลาง / แนะนำ)
+InpFixedLot=0.03
+InpMaxRiskPercent=1.0
+InpSlAtrMult=2.5
+InpTpAtrMult=1.5
+InpEntryConfirmMode=3
+InpMaxGridLevels=5
+InpMartingaleLotMult=1.8
+InpGridSpacingPips=150
+InpBasketTakeProfitUsd=31.0
