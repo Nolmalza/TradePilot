@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เกี่ยวกับ — TradePilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0d0f; --bg2:#121418; --panel:#17181c; --panel2:#1d1f24;
+    --line:#2a2c32; --line2:#383b42; --txt:#f2efe7; --muted:#a49b8b; --dim:#6e685c;
+    --gold:#d4a017; --gold-soft:#e8c766; --amber:#eab308;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans Thai','IBM Plex Sans',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+  header{padding:40px 0 30px;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .topbar{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px}
+  .brand a{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--txt)}
+  .brand .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#8b6a0d);
+    display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-weight:700;color:#141210;font-size:15px}
+  .back{font-size:13.5px;color:var(--muted);text-decoration:none}.back:hover{color:var(--gold-soft)}
+  main{padding:56px 0 40px}
+  .eyebrow{font-family:'IBM Plex Mono';font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-bottom:16px}
+  p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
+  h2{font-size:19px;font-weight:700;margin:28px 0 10px;color:var(--txt)}
+  ul{list-style:none;margin-bottom:8px}
+  ul li{color:var(--muted);font-size:15px;padding-left:22px;position:relative;margin-bottom:8px}
+  ul li::before{content:"—";position:absolute;left:0;color:var(--gold-soft)}
+  .warn{background:rgba(234,179,8,.07);border:1px solid rgba(234,179,8,.3);border-radius:12px;padding:20px;color:var(--amber);font-size:14px;margin-top:28px}
+  footer{padding:40px 0;text-align:center;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><a href="index.html"><span class="mark">TP</span> TradePilot</a></div>
+      <a class="back" href="index.html">← กลับ</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h1>เกี่ยวกับ TradePilot</h1>
+    <p>TradePilot คือชุด Expert Advisor (EA) สำหรับ MetaTrader 5 ที่ออกแบบมาเพื่อเทรดอัตโนมัติ โดยเน้นระบบจัดการความเสี่ยง ข้อมูลเรียลไทม์ และการช่วยวิเคราะห์จาก AI</p>
+
+    <h2>แนวคิด</h2>
+    <p>EA ทุกตัวถูกออกแบบให้ทำงานตามสภาวะตลาดจริง พร้อมเครื่องมือตรวจสอบสถานะการเทรดที่ชัดเจน ไม่ใช่กล่องดำที่ผู้ใช้ไม่รู้ว่าเกิดอะไรขึ้น</p>
+
+    <h2>สิ่งที่เราให้</h2>
+    <ul>
+      <li>EA เทรดอัตโนมัติ รองรับหลายตลาด</li>
+      <li>Dashboard แสดงสถานะบนกราฟโดยตรง</li>
+      <li>AI Advisory ช่วยวิเคราะห์ (เปิด/ปิดได้)</li>
+      <li>คู่มือการติดตั้งและใช้งานครบ</li>
+    </ul>
+
+    <div class="warn">⚠️ การเทรดมีความเสี่ยงสูง ผู้ใช้งานควรศึกษาก่อนใช้งานและใช้เงินที่ยอมรับความเสี่ยงได้เท่านั้น ผลลัพธ์ในอดีตไม่ได้การันตีผลลัพธ์ในอนาคต</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© TradePilot · <span class="mono">Automated Trading EAs</span></div>
+</footer>
+
+</body>
+</html>
