@@ -261,26 +261,27 @@
     <h2>ผล Backtest 3 ปี — ช่วงไหนกำไร / ช่วงไหนโดนลาก</h2>
     <p class="sub">ตัวเลขจริงจาก Strategy Tester (MT5) 2024–2026 · ทุน $10,000 · lot 0.01 — ไม่การันตีผลอนาคต</p>
 
-    <h3 style="font-family:'IBM Plex Sans';font-size:16px;margin:32px 0 12px;color:var(--txt)">กำไร/ขาดทุนตามเดือน (รวม 3 ปี) + แนวทางเปิด lot</h3>
+    <h3 style="font-family:'IBM Plex Sans';font-size:16px;margin:32px 0 12px;color:var(--txt)">กำไร/ขาดทุนตามเดือน + กราฟวิ่งแบบไหน (รวม 3 ปี)</h3>
     <div class="vpanel">
       <table class="vtable">
-        <thead><tr><th>เดือน</th><th>กำไรรวม 3 ปี</th><th>แนวทาง</th></tr></thead>
+        <thead><tr><th>เดือน</th><th>กำไรรวม 3 ปี</th><th>กราฟวิ่งแบบไหน</th><th>แนวทาง</th></tr></thead>
         <tbody>
-          <tr><td>ม.ค.</td><td class="bt">+$201</td><td>⚠️ ผันผวน</td></tr>
-          <tr><td>ก.พ.</td><td class="bt loss">-$31</td><td>🔴 lot เบา</td></tr>
-          <tr><td>มี.ค.</td><td class="bt">+$1,285</td><td>🟢 lot หนัก</td></tr>
-          <tr><td>เม.ย.</td><td class="bt">+$1,329</td><td>🟢 lot หนัก</td></tr>
-          <tr><td>พ.ค.</td><td class="bt loss">-$100</td><td>🔴 lot เบา</td></tr>
-          <tr><td>มิ.ย.</td><td class="bt">+$613</td><td>🟢 ปานกลาง</td></tr>
-          <tr><td>ก.ค.</td><td class="bt loss">-$342</td><td>🔴 lot เบา</td></tr>
-          <tr><td>ส.ค.</td><td class="bt">+$726</td><td>🟢 ปานกลาง</td></tr>
-          <tr><td>ก.ย.</td><td class="bt">+$678</td><td>🟢 ปานกลาง</td></tr>
-          <tr><td>ต.ค.</td><td class="bt">+$1,184</td><td>🟢 lot หนัก</td></tr>
-          <tr><td>พ.ย.</td><td class="bt">+$1,014</td><td>🟢 lot หนัก</td></tr>
-          <tr><td>ธ.ค.</td><td class="bt">+$161</td><td>⚠️ ผันผวน</td></tr>
+          <tr><td>ม.ค.</td><td class="bt">+$201</td><td>TREND ปานกลาง + ลากปน</td><td>⚠️ ผันผวน</td></tr>
+          <tr><td>ก.พ.</td><td class="bt loss">-$31</td><td>สวนทาง / ลาก</td><td>🔴 lot เบา</td></tr>
+          <tr><td>มี.ค.</td><td class="bt">+$1,285</td><td>TREND ชัด (ไม้ L1 ชนะเยอะ)</td><td>🟢 lot หนัก</td></tr>
+          <tr><td>เม.ย.</td><td class="bt">+$1,329</td><td>TREND ชัด (ไม้ L1 ชนะเยอะ)</td><td>🟢 lot หนัก</td></tr>
+          <tr><td>พ.ค.</td><td class="bt loss">-$100</td><td>สวนทาง / ลากหนัก</td><td>🔴 lot เบา</td></tr>
+          <tr><td>มิ.ย.</td><td class="bt">+$613</td><td>TREND ดี</td><td>🟢 ปานกลาง</td></tr>
+          <tr><td>ก.ค.</td><td class="bt loss">-$342</td><td>ลากหนักสุด (ไม้ recovery &gt; TREND)</td><td>🔴 lot เบา</td></tr>
+          <tr><td>ส.ค.</td><td class="bt">+$726</td><td>TREND ดี</td><td>🟢 ปานกลาง</td></tr>
+          <tr><td>ก.ย.</td><td class="bt">+$678</td><td>TREND ดี</td><td>🟢 ปานกลาง</td></tr>
+          <tr><td>ต.ค.</td><td class="bt">+$1,184</td><td>TREND ชัด</td><td>🟢 lot หนัก</td></tr>
+          <tr><td>พ.ย.</td><td class="bt">+$1,014</td><td>TREND ชัด</td><td>🟢 lot หนัก</td></tr>
+          <tr><td>ธ.ค.</td><td class="bt">+$161</td><td>ผันผวน (TREND น้อย)</td><td>⚠️ ผันผวน</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="sub" style="margin-top:14px;text-align:left">TREND = กราฟวิ่งเป็นเทรนด์ (ไม้ L1 ชนะบ่อย) · RANGE = ไซด์เวย์ · Recovery = ไม้ทบหลังโดนลากสวนทาง — เดือนที่ Recovery สูงกว่า Trend คือช่วงกราฟสวน/ลาก ควรเปิด lot เบา</p>
 
     <h3 style="font-family:'IBM Plex Sans';font-size:16px;margin:32px 0 12px;color:var(--txt)">ความลึกของการโดนลาก (Martingale Recovery)</h3>
     <div class="vpanel">
