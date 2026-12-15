@@ -1,10 +1,11 @@
-const CACHE = 'tradepilot-v1';
+const CACHE = 'tradepilot-v2';
 const ASSETS = [
   './',
   './index.html',
   './about.html',
   './ea/tradepilot.html',
   './ea/tradepilot-manual.html',
+  './fonts/fonts.css',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
@@ -26,15 +27,35 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return; // skip cross-origin
+
+  // HTML navigation -> network-first (always fresh content / font)
+  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+    e.respondWith(
+      fetch(req)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy));
+          return res;
+        })
+        .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // static assets (woff2/css/png) -> stale-while-revalidate
   e.respondWith(
-    caches.match(e.request).then(cached => {
-      if (cached) return cached;
-      return fetch(e.request).then(res => {
+    caches.match(req).then(cached => {
+      const fetched = fetch(req).then(res => {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
+        caches.open(CACHE).then(c => c.put(req, copy));
         return res;
-      });
+      }).catch(() => cached);
+      return cached || fetched;
     })
   );
 });
