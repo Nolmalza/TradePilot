@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0c0d0f">
+<title>ผล Backtest — TradePilot v1.16</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{--bg:#0c0d0f;--bg2:#121418;--panel:#17181c;--panel2:#1d1f24;--line:#2a2c32;--line2:#383b42;
+    --txt:#f2efe7;--muted:#a49b8b;--dim:#6e685c;--gold:#d4a017;--gold-soft:#e8c766;--up:#16a34a;--down:#dc2626;--amber:#eab308}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans Thai','IBM Plex Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  header{padding:48px 0 36px;background:radial-gradient(900px 400px at 75% -20%,rgba(212,160,23,.14),transparent 60%),var(--bg2);border-bottom:1px solid var(--line)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px}
+  .brand a{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--txt)}
+  .brand .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#8b6a0d);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-weight:700;color:#141210;font-size:15px}
+  .back{font-size:13.5px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--gold-soft)}
+  h1{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.2;margin-bottom:8px}
+  h1 .grad{background:linear-gradient(92deg,var(--gold-soft),var(--gold),#a97c0a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{color:var(--muted);font-size:15px;margin-bottom:22px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+  .stat .v{font-family:'IBM Plex Mono';font-size:26px;font-weight:700;color:var(--gold-soft);letter-spacing:-1px}
+  .stat .v.up{color:var(--up)}
+  .stat .k{color:var(--muted);font-size:12px;margin-top:4px}
+  section{padding:48px 0}
+  h2{font-size:22px;font-weight:700;margin-bottom:14px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:18px;max-width:640px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{font-family:'IBM Plex Sans Thai','IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);text-align:left;padding:12px 16px;border-bottom:1px solid var(--line2);font-weight:600}
+  td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td .num{font-family:'IBM Plex Mono';color:var(--txt);font-weight:600}
+  td .pos{font-family:'IBM Plex Mono';color:var(--up)}
+  td .neg{font-family:'IBM Plex Mono';color:var(--down)}
+  td .gold{font-family:'IBM Plex Mono';color:var(--gold-soft);font-weight:600}
+  .best{background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.4);border-radius:13px;padding:20px;margin-bottom:22px}
+  .best .t{font-weight:700;color:var(--gold-soft);margin-bottom:6px}
+  .best .d{color:var(--muted);font-size:14px}
+  .warn{background:rgba(234,179,8,.07);border:1px solid rgba(234,179,8,.3);border-radius:12px;padding:18px;color:var(--amber);font-size:14px;margin-top:20px}
+  code{font-family:'IBM Plex Mono';background:#141210;border:1px solid var(--line);padding:2px 7px;border-radius:6px;font-size:13px;color:var(--gold-soft)}
+  footer{padding:40px 0;text-align:center;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+  @media(max-width:620px){h1{font-size:27px}.stat .v{font-size:21px}.panel{overflow-x:auto;-webkit-overflow-scrolling:touch}table{min-width:520px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><a href="tradepilot.html"><span class="mark">TP</span> TradePilot</a></div>
+      <a class="back" href="tradepilot.html">← กลับหน้า TradePilot</a>
+    </div>
+    <h1>ผล Backtest — <span class="grad">v1.16</span></h1>
+    <p class="tagline">5 ปี (2022–2026) · XAUUSD M5 · ทุน $10,000 · KVB Plus 1:1000 · every tick · History 100% — ไม่การันตีผลอนาคต</p>
+    <div class="stats">
+      <div class="stat"><div class="v up">+$38,128</div><div class="k">กำไรรวม 5 ปี (ROI +381%)</div></div>
+      <div class="stat"><div class="v">9.61%</div><div class="k">MaxDD ต่อเนื่อง</div></div>
+      <div class="stat"><div class="v">1.25</div><div class="k">Profit Factor เฉลี่ย</div></div>
+      <div class="stat"><div class="v">11,138</div><div class="k">จำนวนไม้</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="best">
+      <div class="t">🏆 Config ที่ชนะ</div>
+      <div class="d"><code>InpFixedLot=0.25</code> + <code>InpCloseAllProfitUsd=10.0</code> (martingale 1.1 · SL 2.5×ATR · grid 5 · spacing 150 · basket TP $31 · MaxDD 25)</div>
+    </div>
+    <h2>กำไร/ขาดทุนรายปี</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>ปี</th><th>กำไร/ขาดทุน</th><th>หมายเหตุ</th></tr></thead>
+        <tbody>
+          <tr><td>2022</td><td class="pos">+$3,403</td><td>ตลาดส่าย กำไรจากการเก็บกำไรเร็ว</td></tr>
+          <tr><td>2023</td><td class="pos">+$6,013</td><td>เทรนด์กลาง</td></tr>
+          <tr><td>2024</td><td class="pos">+$4,096</td><td>เทรนด์กลาง</td></tr>
+          <tr><td>2025</td><td class="pos">+$4,242</td><td>ปีตลาดส่าย (choppy) — cap $10 ช่วยได้</td></tr>
+          <tr><td>2026</td><td class="pos">+$20,374</td><td>เทรนด์แรง lot สูงได้ผลเต็ม (⚠️ 53% ของกำไรทั้งหมด)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:14px">ปี 2026 เป็นปีเทรนด์แรงที่ทำกำไรมหาศาล (53% ของกำไรรวม) — ไม่ควรคาดหวังตัวเลขนี้ทุกปี ควร forward test บนบัญชี demo ก่อนใช้เงินจริง</p>
+
+    <h2>เปรียบเทียบ 20 config (รันจริงผ่าน MT5 terminal64)</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Config</th><th>Lot</th><th>Cap $</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>รวม 5 ปี</th><th>DD%</th></tr></thead>
+        <tbody>
+          <tr><td class="gold">B2_L025_C10 ⭐</td><td>0.25</td><td>10</td><td>+3,403</td><td>+6,013</td><td>+4,096</td><td>+4,242</td><td>+20,374</td><td class="pos">+38,128</td><td>8.68</td></tr>
+          <tr><td>B2_L020_C10</td><td>0.20</td><td>10</td><td>+3,149</td><td>+5,637</td><td>+3,043</td><td>+4,549</td><td>+19,795</td><td class="pos">+36,173</td><td>9.80</td></tr>
+          <tr><td>B2_V17_REG_L020_C10</td><td>0.20</td><td>10</td><td>+2,698</td><td>+5,829</td><td>+3,032</td><td>+4,381</td><td>+20,106</td><td class="pos">+36,046</td><td>9.53</td></tr>
+          <tr><td>B2_L030_C10</td><td>0.30</td><td>10</td><td>+3,636</td><td>+5,540</td><td>+5,110</td><td>+2,218</td><td>+18,143</td><td class="pos">+34,647</td><td>8.85</td></tr>
+          <tr><td>B1_L015_C10</td><td>0.15</td><td>10</td><td>+3,384</td><td>+3,365</td><td>+1,775</td><td>+2,339</td><td>+14,721</td><td class="pos">+25,585</td><td>10.92</td></tr>
+          <tr><td>B2_L010_C10</td><td>0.10</td><td>10</td><td>+3,000</td><td>+2,980</td><td>+677</td><td>+3,203</td><td>+15,672</td><td class="pos">+25,532</td><td>10.00</td></tr>
+          <tr><td>B1_L020 (cap เดิม)</td><td>0.20</td><td>20</td><td>+3,393</td><td>+5,554</td><td>+929</td><td>+513</td><td>+5,942</td><td class="pos">+16,331</td><td>15.50</td></tr>
+          <tr><td>B1_L013</td><td>0.13</td><td>20</td><td>+4,340</td><td>+2,923</td><td>+1,421</td><td class="neg">-812</td><td>+6,979</td><td class="pos">+14,851</td><td>23.32</td></tr>
+          <tr><td>BASELINE เดิม</td><td>0.10</td><td>20</td><td>+1,633</td><td>+2,339</td><td>+2,192</td><td class="neg">-443</td><td>+6,747</td><td class="pos">+12,468</td><td>25.49</td></tr>
+          <tr><td>B1_L015_C31</td><td>0.15</td><td>31</td><td>+3,022</td><td>+3,533</td><td>+2,355</td><td class="neg">-1,598</td><td>+3,430</td><td class="pos">+10,741</td><td>26.07</td></tr>
+          <tr><td>B1_L015_M13 (mart 1.3)</td><td>0.15</td><td>20</td><td>+3,795</td><td>+1,682</td><td>+67</td><td class="neg">-956</td><td>+6,119</td><td class="pos">+10,707</td><td>17.94</td></tr>
+          <tr><td>B3_L035_C10</td><td>0.35</td><td>10</td><td>+1,081</td><td colspan="5" style="color:var(--dim)">พัง — risk guard 1% reject</td><td class="neg">+1,081</td><td>16.11</td></tr>
+          <tr><td>B3_L040_C10</td><td>0.40</td><td>10</td><td>+67</td><td colspan="5" style="color:var(--dim)">พัง — risk guard 1% reject</td><td class="neg">+67</td><td>16.63</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>ทำไม config นี้ชนะ (วิเคราะห์เชิงสาเหตุ)</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>ตัวแปร</th><th>ข้อสรุป</th></tr></thead>
+        <tbody>
+          <tr><td><b>cap $10 = ตัวชี้ขาด</b></td><td>ที่ lot 0.15 คงที่ — cap 10/20/31 ให้ปี 2025 = +2,339 / +861 / −1,598 สัดส่วนไม้ที่จบด้วย SL พุ่ง 18% → 26% → 32% เพราะถือตะกร้านานจนราคาส่ายกลับ</td></tr>
+          <tr><td><b>lot 0.25 = จุดพีค</b></td><td>cap $10 ที่ lot 0.13/0.20/0.25/0.30 = 12.8k(4ปี)/36.2k/38.1k/34.6k → กำไรเป็นรูปโค้งคว่ำ พีคที่ 0.20–0.30</td></tr>
+          <tr><td><b>lot 0.35+ พัง</b></td><td>guard <code>InpMaxRiskPercent=1.0</code> เช็ค planned_loss &gt; equity×1% แล้ว reject → เทรดหด (exits 2022: 1,561/1,198 vs 2,080 ที่ 0.25)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warn">⚠️ ผลเป็น Backtest ย้อนหลัง ไม่การันตีผลอนาคต · lot 0.25 ก้าวร้าวต่อทุน $10,000 · ปี 2026 (เทรนด์แรง) คิดเป็น 53% ของกำไรทั้งหมด ควร forward test บน demo ก่อนใช้เงินจริง</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><a href="tradepilot.html">← กลับหน้า TradePilot</a></div>
+</footer>
+</body>
+</html>

@@ -229,8 +229,10 @@
             <td><div class="bt">+$38,128 · PF 1.25</div><div class="bt-sub">5 ปี (2022–2026) · DD 9.61% · lot 0.25</div></td>
             <td><div class="set-row">
               <a class="set-link" href="../release/TradePilot_v1.16_lot025_cap10.set">0.25 (แนะนำ)</a>
+              <a class="set-link" href="../release/TradePilot_v1.16_lot012_cap10.set">0.12 (กลาง)</a>
+              <a class="set-link" href="../release/TradePilot_v1.16_lot005_cap10.set">0.05 (ต่ำ)</a>
             </div></td>
-            <td><span class="dl-cell"><a class="dl-btn" href="../release/TradePilot_v1.16.ex5">EA (.ex5)</a><a class="dl-btn sec" href="../release/BACKTEST-v1.16-param-search.md">ผล Backtest</a><a class="dl-btn sec" href="../release/คู่มือการใช้งาน-TradePilot-v1.16.txt">คู่มือ</a></span></td>
+            <td><span class="dl-cell"><a class="dl-btn" href="../release/TradePilot_v1.16.ex5">EA (.ex5)</a><a class="dl-btn sec" href="backtest-v1.16.html">ผล Backtest</a><a class="dl-btn sec" href="../release/คู่มือการใช้งาน-TradePilot-v1.16.txt">คู่มือ</a></span></td>
           </tr>
           <tr>
             <td class="ver">v1.15 Beta</td>
@@ -241,7 +243,7 @@
               <a class="set-link" href="../release/v1.15-beta/TradePilot_v1.15_lot005.set">0.05</a>
               <a class="set-link" href="../release/v1.15-beta/TradePilot_v1.15_lot007.set">0.07</a>
             </div></td>
-            <td><span class="dl-cell"><a class="dl-btn" href="../release/v1.15-beta/TradePilot_v1.15.ex5">EA (.ex5)</a><a class="dl-btn sec" href="tradepilot-manual.html">คู่มือ</a></span></td>
+            <td><span class="dl-cell"><a class="dl-btn" href="../release/v1.15-beta/TradePilot_v1.15.ex5">EA (.ex5)</a><a class="dl-btn sec" href="backtest-v1.15.html">ผล Backtest</a><a class="dl-btn sec" href="tradepilot-manual.html">คู่มือ</a></span></td>
           </tr>
           <tr>
             <td class="ver">v1.14</td>
@@ -252,59 +254,12 @@
               <a class="set-link" href="../release/TradePilot_v1.14_lot005.set">0.05</a>
               <a class="set-link" href="../release/TradePilot_v1.14_lot007.set">0.07</a>
             </div></td>
-            <td><span class="dl-cell"><a class="dl-btn" href="../release/TradePilot_v1.14.ex5">EA (.ex5)</a><a class="dl-btn sec" href="tradepilot-manual.html">คู่มือ</a></span></td>
+            <td><span class="dl-cell"><a class="dl-btn" href="../release/TradePilot_v1.14.ex5">EA (.ex5)</a><a class="dl-btn sec" href="backtest-v1.14.html">ผล Backtest</a><a class="dl-btn sec" href="tradepilot-manual.html">คู่มือ</a></span></td>
           </tr>
         </tbody>
       </table>
       <p style="text-align:center;color:var(--dim);font-size:12.5px;margin-top:14px">หมายเหตุ: v1.16 เป็นกลยุทธ์ใหม่ (lot 0.25 + เก็บกำไรเร็ว $10 · martingale 1.1) ต่างจาก v1.14/v1.15 (lot ladder 0.01–0.07 · martingale 1.8 · basket TP $31) — v1.15 Beta เพิ่มเฉพาะ AI Risk Status (ปิดโดยค่าเริ่มต้น) ผล Backtest จึงเท่ากับ v1.14</p>
     </div>
-  </div>
-</section>
-
-<section id="backtest" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="eyebrow">Backtest Analysis</div>
-    <h2>ผล Backtest 3 ปี — ช่วงไหนกำไร / ช่วงไหนโดนลาก</h2>
-    <p class="sub">ตัวเลขจริงจาก Strategy Tester (MT5) 2024–2026 · ทุน $10,000 · lot 0.01 — ไม่การันตีผลอนาคต</p>
-
-    <h3 style="font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;font-size:16px;margin:32px 0 12px;color:var(--txt)">กำไร/ขาดทุนตามเดือน + กราฟวิ่งแบบไหน (รวม 3 ปี)</h3>
-    <div class="vpanel">
-      <table class="vtable">
-        <thead><tr><th>เดือน</th><th>กำไรรวม 3 ปี</th><th>กราฟวิ่งแบบไหน</th><th>แนวทาง</th></tr></thead>
-        <tbody>
-          <tr><td>ม.ค.</td><td class="bt">+$201</td><td>TREND ปานกลาง + ลากปน</td><td>⚠️ ผันผวน</td></tr>
-          <tr><td>ก.พ.</td><td class="bt loss">-$31</td><td>สวนทาง / ลาก</td><td>🔴 lot เบา</td></tr>
-          <tr><td>มี.ค.</td><td class="bt">+$1,285</td><td>TREND ชัด (ไม้ L1 ชนะเยอะ)</td><td>🟢 lot หนัก</td></tr>
-          <tr><td>เม.ย.</td><td class="bt">+$1,329</td><td>TREND ชัด (ไม้ L1 ชนะเยอะ)</td><td>🟢 lot หนัก</td></tr>
-          <tr><td>พ.ค.</td><td class="bt loss">-$100</td><td>สวนทาง / ลากหนัก</td><td>🔴 lot เบา</td></tr>
-          <tr><td>มิ.ย.</td><td class="bt">+$613</td><td>TREND ดี</td><td>🟢 ปานกลาง</td></tr>
-          <tr><td>ก.ค.</td><td class="bt loss">-$342</td><td>ลากหนักสุด (ไม้ recovery &gt; TREND)</td><td>🔴 lot เบา</td></tr>
-          <tr><td>ส.ค.</td><td class="bt">+$726</td><td>TREND ดี</td><td>🟢 ปานกลาง</td></tr>
-          <tr><td>ก.ย.</td><td class="bt">+$678</td><td>TREND ดี</td><td>🟢 ปานกลาง</td></tr>
-          <tr><td>ต.ค.</td><td class="bt">+$1,184</td><td>TREND ชัด</td><td>🟢 lot หนัก</td></tr>
-          <tr><td>พ.ย.</td><td class="bt">+$1,014</td><td>TREND ชัด</td><td>🟢 lot หนัก</td></tr>
-          <tr><td>ธ.ค.</td><td class="bt">+$161</td><td>ผันผวน (TREND น้อย)</td><td>⚠️ ผันผวน</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sub" style="margin-top:14px;text-align:left">TREND = กราฟวิ่งเป็นเทรนด์ (ไม้ L1 ชนะบ่อย) · RANGE = ไซด์เวย์ · Recovery = ไม้ทบหลังโดนลากสวนทาง — เดือนที่ Recovery สูงกว่า Trend คือช่วงกราฟสวน/ลาก ควรเปิด lot เบา</p>
-
-    <h3 style="font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;font-size:16px;margin:32px 0 12px;color:var(--txt)">ความลึกของการโดนลาก (Martingale Recovery)</h3>
-    <div class="vpanel">
-      <table class="vtable">
-        <thead><tr><th>ระดับ</th><th>จำนวนออเดอร์</th><th>สัดส่วน</th><th>Lot (ทบ 1.8×)</th></tr></thead>
-        <tbody>
-          <tr><td>L1 (ไม้แรก)</td><td>4,486</td><td>—</td><td>0.01</td></tr>
-          <tr><td>L2</td><td>2,660</td><td>53%</td><td>0.018</td></tr>
-          <tr><td>L3</td><td>1,318</td><td>26%</td><td>0.032</td></tr>
-          <tr><td>L4</td><td>452</td><td>9%</td><td>0.058</td></tr>
-          <tr><td>L5</td><td>56</td><td>1%</td><td>0.105</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sub" style="margin-top:14px;text-align:left">การทบไม้เพิ่มความเสี่ยงแบบเรขาคณิต — ยิ่งลากลึก Lot ยิ่งใหญ่ (L5 = 10× ของไม้แรก) · ปัจจัยที่มีผล: SL ทุกไม้ 2.5×ATR · ปิดทั้ง basket ที่ TP $31 · ระยะห่าง grid 150 pips · จำกัดสูงสุด 5 ระดับ · ไม้ L5 เกิดขึ้นแค่ ~1% ของไม้ทั้งหมด แต่คือจุดที่ DD หนักที่สุด</p>
-
-    <div class="warn">⚠️ สรุป: ต้นปี (ม.ค.–ก.พ.) และ พ.ค. / ก.ค. มักโดนลาก → ควร lot เบา · มี.ค. / เม.ย. / ต.ค. / พ.ย. กำไรแน่น → เปิด lot หนักได้ · ตัวเลขเป็น Backtest ย้อนหลัง ไม่ได้การันตีผลในอนาคต</div>
   </div>
 </section>
 

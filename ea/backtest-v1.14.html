@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0c0d0f">
+<title>ผล Backtest — TradePilot v1.14</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{--bg:#0c0d0f;--bg2:#121418;--panel:#17181c;--panel2:#1d1f24;--line:#2a2c32;--line2:#383b42;
+    --txt:#f2efe7;--muted:#a49b8b;--dim:#6e685c;--gold:#d4a017;--gold-soft:#e8c766;--up:#16a34a;--down:#dc2626;--amber:#eab308}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans Thai','IBM Plex Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  header{padding:48px 0 36px;background:radial-gradient(900px 400px at 75% -20%,rgba(212,160,23,.14),transparent 60%),var(--bg2);border-bottom:1px solid var(--line)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px}
+  .brand a{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--txt)}
+  .brand .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#8b6a0d);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-weight:700;color:#141210;font-size:15px}
+  .back{font-size:13.5px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--gold-soft)}
+  h1{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.2;margin-bottom:8px}
+  h1 .grad{background:linear-gradient(92deg,var(--gold-soft),var(--gold),#a97c0a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{color:var(--muted);font-size:15px;margin-bottom:22px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+  .stat .v{font-family:'IBM Plex Mono';font-size:26px;font-weight:700;color:var(--gold-soft);letter-spacing:-1px}
+  .stat .v.up{color:var(--up)}
+  .stat .k{color:var(--muted);font-size:12px;margin-top:4px}
+  section{padding:48px 0}
+  h2{font-size:22px;font-weight:700;margin-bottom:14px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:18px;max-width:680px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{font-family:'IBM Plex Sans Thai','IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);text-align:left;padding:12px 16px;border-bottom:1px solid var(--line2);font-weight:600}
+  td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td .pos{font-family:'IBM Plex Mono';color:var(--up);font-weight:600}
+  td .neg{font-family:'IBM Plex Mono';color:var(--down);font-weight:600}
+  .warn{background:rgba(234,179,8,.07);border:1px solid rgba(234,179,8,.3);border-radius:12px;padding:18px;color:var(--amber);font-size:14px;margin-top:20px}
+  code{font-family:'IBM Plex Mono';background:#141210;border:1px solid var(--line);padding:2px 7px;border-radius:6px;font-size:13px;color:var(--gold-soft)}
+  footer{padding:40px 0;text-align:center;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+  @media(max-width:620px){h1{font-size:27px}.stat .v{font-size:21px}.panel{overflow-x:auto;-webkit-overflow-scrolling:touch}table{min-width:520px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><a href="tradepilot.html"><span class="mark">TP</span> TradePilot</a></div>
+      <a class="back" href="tradepilot.html">← กลับหน้า TradePilot</a>
+    </div>
+    <h1>ผล Backtest — <span class="grad">v1.14</span></h1>
+    <p class="tagline">3 ปี (2024–2026) · XAUUSD M5 · ทุน $10,000 · lot 0.01 — ไม่การันตีผลอนาคต</p>
+    <div class="stats">
+      <div class="stat"><div class="v up">+$6,137</div><div class="k">กำไรรวม 3 ปี</div></div>
+      <div class="stat"><div class="v">1.18</div><div class="k">Profit Factor</div></div>
+      <div class="stat"><div class="v">4,950</div><div class="k">จำนวนไม้</div></div>
+      <div class="stat"><div class="v">45.2%</div><div class="k">Win rate</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>กำไร/ขาดทุนตามเดือน (รวม 3 ปี)</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>เดือน</th><th>กำไรรวม 3 ปี</th><th>กราฟวิ่งแบบไหน</th><th>แนวทาง</th></tr></thead>
+        <tbody>
+          <tr><td>ม.ค.</td><td class="pos">+$201</td><td>TREND ปานกลาง + ลากปน</td><td>⚠️ ผันผวน</td></tr>
+          <tr><td>ก.พ.</td><td class="neg">-$31</td><td>สวนทาง / ลาก</td><td>🔴 lot เบา</td></tr>
+          <tr><td>มี.ค.</td><td class="pos">+$1,285</td><td>TREND ชัด (ไม้ L1 ชนะเยอะ)</td><td>🟢 lot หนัก</td></tr>
+          <tr><td>เม.ย.</td><td class="pos">+$1,329</td><td>TREND ชัด (ไม้ L1 ชนะเยอะ)</td><td>🟢 lot หนัก</td></tr>
+          <tr><td>พ.ค.</td><td class="neg">-$100</td><td>สวนทาง / ลากหนัก</td><td>🔴 lot เบา</td></tr>
+          <tr><td>มิ.ย.</td><td class="pos">+$613</td><td>TREND ดี</td><td>🟢 ปานกลาง</td></tr>
+          <tr><td>ก.ค.</td><td class="neg">-$342</td><td>ลากหนักสุด (ไม้ recovery &gt; TREND)</td><td>🔴 lot เบา</td></tr>
+          <tr><td>ส.ค.</td><td class="pos">+$726</td><td>TREND ดี</td><td>🟢 ปานกลาง</td></tr>
+          <tr><td>ก.ย.</td><td class="pos">+$678</td><td>TREND ดี</td><td>🟢 ปานกลาง</td></tr>
+          <tr><td>ต.ค.</td><td class="pos">+$1,184</td><td>TREND ชัด</td><td>🟢 lot หนัก</td></tr>
+          <tr><td>พ.ย.</td><td class="pos">+$1,014</td><td>TREND ชัด</td><td>🟢 lot หนัก</td></tr>
+          <tr><td>ธ.ค.</td><td class="pos">+$161</td><td>ผันผวน (TREND น้อย)</td><td>⚠️ ผันผวน</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:14px">TREND = กราฟวิ่งเป็นเทรนด์ (ไม้ L1 ชนะบ่อย) · RANGE = ไซด์เวย์ · Recovery = ไม้ทบหลังโดนลากสวนทาง — เดือนที่ Recovery สูงกว่า Trend คือช่วงกราฟสวน/ลาก ควรเปิด lot เบา</p>
+
+    <h2>ความลึกของการโดนลาก (Martingale Recovery)</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>ระดับ</th><th>จำนวนออเดอร์</th><th>สัดส่วน</th><th>Lot (ทบ 1.8×)</th></tr></thead>
+        <tbody>
+          <tr><td>L1 (ไม้แรก)</td><td>4,486</td><td>—</td><td>0.01</td></tr>
+          <tr><td>L2</td><td>2,660</td><td>53%</td><td>0.018</td></tr>
+          <tr><td>L3</td><td>1,318</td><td>26%</td><td>0.032</td></tr>
+          <tr><td>L4</td><td>452</td><td>9%</td><td>0.058</td></tr>
+          <tr><td>L5</td><td>56</td><td>1%</td><td>0.105</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:14px">การทบไม้เพิ่มความเสี่ยงแบบเรขาคณิต — ยิ่งลากลึก Lot ยิ่งใหญ่ (L5 = 10× ของไม้แรก) · ปัจจัย: SL ทุกไม้ 2.5×ATR · ปิดทั้ง basket ที่ TP $31 · ระยะห่าง grid 150 pips · จำกัดสูงสุด 5 ระดับ · ไม้ L5 เกิดแค่ ~1% แต่คือจุดที่ DD หนักที่สุด</p>
+
+    <div class="warn">⚠️ สรุป: ต้นปี (ม.ค.–ก.พ.) และ พ.ค. / ก.ค. มักโดนลาก → ควร lot เบา · มี.ค. / เม.ย. / ต.ค. / พ.ย. กำไรแน่น → เปิด lot หนักได้ · ตัวเลขเป็น Backtest ย้อนหลัง ไม่ได้การันตีผลในอนาคต</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><a href="tradepilot.html">← กลับหน้า TradePilot</a></div>
+</footer>
+</body>
+</html>

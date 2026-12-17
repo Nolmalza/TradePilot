@@ -1,0 +1,28 @@
+; TradePilot v1.16 — ระดับต่ำ (lot 0.05 + ปิดกำไรเร็ว $10)
+; เป็นตัวลดขนาดจาก config แนะนำ (lot 0.25) — ค่าพารามิเตอร์อื่นเหมือนกันหมด เปลี่ยนเฉพาะ InpFixedLot
+; ผล Backtest อ้างอิง (config แนะนำ lot 0.25): กำไรรวม 5 ปี +$38,128 · MaxDD 9.61% · win 79–90%/ปี
+; lot 0.05 ≈ 20% ของขนาด lot 0.25 → ความเสี่ยงลดลงตามสัดส่วน (เหมาะทุน ~$2,000)
+; หมายเหตุ: ตัวนี้ไม่ได้ backtest แยก — ใช้การปรับสัดส่วน linear จาก config ที่ชนะ
+InpFixedLot=0.05
+InpMaxRiskPercent=1.0
+InpSlAtrMult=2.5
+InpTpAtrMult=1.5
+InpEntryConfirmMode=3
+InpMaxGridLevels=5
+InpMartingaleLotMult=1.1
+InpGridSpacingPips=150
+InpBasketTakeProfitUsd=31.0
+InpMaxDDPercent=25.0
+InpEnableNewsFilter=false
+InpUseAI=false
+InpAIStatusEnable=false
+InpAllowTester=false
+InpUseRegimeLot=false
+InpUseTrendAlignedRecovery=false
+InpCounterTrendRecoveryMult=0.5
+InpUseWhipsawFilter=false
+InpUseFastCutLoss=true
+InpFastCutLossAtrMult=1.5
+InpUseTrendOnly=true
+InpUseCloseAllAtProfit=true
+InpCloseAllProfitUsd=10.0
