@@ -225,7 +225,15 @@
         <thead><tr><th>เวอร์ชัน</th><th>ผล Backtest</th><th>Set-files</th><th>ดาวน์โหลด</th></tr></thead>
         <tbody>
           <tr>
-            <td class="ver">v1.15 Beta <span class="tag-latest">ล่าสุด</span></td>
+            <td class="ver">v1.16 <span class="tag-latest">ล่าสุด</span></td>
+            <td><div class="bt">+$38,128 · PF 1.25</div><div class="bt-sub">5 ปี (2022–2026) · DD 9.61% · lot 0.25</div></td>
+            <td><div class="set-row">
+              <a class="set-link" href="../release/TradePilot_v1.16_lot025_cap10.set">0.25 (แนะนำ)</a>
+            </div></td>
+            <td><span class="dl-cell"><a class="dl-btn" href="../release/TradePilot_v1.16.ex5">EA (.ex5)</a><a class="dl-btn sec" href="../release/BACKTEST-v1.16-param-search.md">ผล Backtest</a><a class="dl-btn sec" href="../release/คู่มือการใช้งาน-TradePilot-v1.16.txt">คู่มือ</a></span></td>
+          </tr>
+          <tr>
+            <td class="ver">v1.15 Beta</td>
             <td><div class="bt">+$6,231.89 · PF 1.18</div><div class="bt-sub">5,014 ไม้ · win 45.4% (3 ปี)</div></td>
             <td><div class="set-row">
               <a class="set-link" href="../release/v1.15-beta/TradePilot_v1.15_lot001.set">0.01</a>
@@ -248,7 +256,7 @@
           </tr>
         </tbody>
       </table>
-      <p style="text-align:center;color:var(--dim);font-size:12.5px;margin-top:14px">หมายเหตุ: set-file ของทั้งสอง version ใช้ค่าพารามิเตอร์เทรดเดียวกัน (grid 5 · martingale 1.8 · spacing 150 · basket TP $31) — v1.15 Beta เพิ่มเฉพาะ AI Risk Status (ปิดโดยค่าเริ่มต้น) ผล Backtest จึงเท่ากับ v1.14</p>
+      <p style="text-align:center;color:var(--dim);font-size:12.5px;margin-top:14px">หมายเหตุ: v1.16 เป็นกลยุทธ์ใหม่ (lot 0.25 + เก็บกำไรเร็ว $10 · martingale 1.1) ต่างจาก v1.14/v1.15 (lot ladder 0.01–0.07 · martingale 1.8 · basket TP $31) — v1.15 Beta เพิ่มเฉพาะ AI Risk Status (ปิดโดยค่าเริ่มต้น) ผล Backtest จึงเท่ากับ v1.14</p>
     </div>
   </div>
 </section>
@@ -306,7 +314,7 @@
     <h2>วิธีติดตั้ง (3 ขั้นตอน)</h2>
     <p class="sub">ใช้เวลาไม่ถึง 2 นาที</p>
     <ol class="steps">
-      <li>ปิด MT5 แล้วคัดลอก <code>TradePilot_v1.14.ex5</code> ไปวางที่ <code>MQL5/Experts/</code></li>
+      <li>ปิด MT5 แล้วคัดลอก <code>TradePilot_v1.16.ex5</code> ไปวางที่ <code>MQL5/Experts/</code></li>
       <li>คัดลอกไฟล์ <code>.set</code> ไปวางที่ <code>MQL5/Presets/</code></li>
       <li>เปิด MT5 → ลาก TradePilot ลงกราฟ <code>XAUUSD</code> → กด Allow Algo Trading</li>
     </ol>

@@ -1,0 +1,29 @@
+; TradePilot v1.16 — แนะนำ (lot 0.25 + ปิดกำไรเร็ว $10)
+; ผล Backtest 5 ปี (2022–2026 · XAUUSD M5 · $10,000 · KVB Plus 1:1000 · every tick · History 100%):
+;   กำไรรวม +$38,128 (ROI +381%) · MaxDD 9.61% (ต่อเนื่อง 5 ปี) · PF เฉลี่ย 1.25 · win 79–90%/ปี · 11,138 ไม้
+; กำไรรายปี: 2022 +3,403 · 2023 +6,013 · 2024 +4,096 · 2025 +4,242 · 2026 +20,374
+; หลักการ: lot สูง + เก็บกำไรเร็ว (ปิดทั้งตะกร้าเมื่อกำไรลอยตัวถึง $10) → กันขาดทุนปีตลาดส่าย + เก็บกำไรปีเทรนด์
+; หมายเหตุ: MaxDD ตั้ง 25% (จุดตัดขาดทุนปลอดภัย) — DD จริงใน backtest สูงสุดแค่ 9.61% ไม่ถึงจุดตัด
+InpFixedLot=0.25
+InpMaxRiskPercent=1.0
+InpSlAtrMult=2.5
+InpTpAtrMult=1.5
+InpEntryConfirmMode=3
+InpMaxGridLevels=5
+InpMartingaleLotMult=1.1
+InpGridSpacingPips=150
+InpBasketTakeProfitUsd=31.0
+InpMaxDDPercent=25.0
+InpEnableNewsFilter=false
+InpUseAI=false
+InpAIStatusEnable=false
+InpAllowTester=false
+InpUseRegimeLot=false
+InpUseTrendAlignedRecovery=false
+InpCounterTrendRecoveryMult=0.5
+InpUseWhipsawFilter=false
+InpUseFastCutLoss=true
+InpFastCutLossAtrMult=1.5
+InpUseTrendOnly=true
+InpUseCloseAllAtProfit=true
+InpCloseAllProfitUsd=10.0

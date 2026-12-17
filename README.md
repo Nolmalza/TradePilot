@@ -6,15 +6,27 @@ EA สำหรับ MetaTrader 5 ที่เทรด XAUUSD ได้ทั�
 
 ## ดาวน์โหลด
 
+**เวอร์ชันล่าสุด — v1.16 (แนะนำ)**
+
+| ไฟล์ | ระดับความเสี่ยง |
+|---|---|
+| `TradePilot_v1.16.ex5` | EA (compiled) |
+| `TradePilot_v1.16_lot025_cap10.set` | lot 0.25 · เก็บกำไรเร็ว $10 (ค่าที่แนะนำ) |
+| `release/BACKTEST-v1.16-param-search.md` | ผล Backtest 5 ปี + เปรียบเทียบ 20 config |
+
+> ผล Backtest v1.16 (2022–2026 · XAUUSD M5 · $10,000): กำไรรวม **+$38,128** (ROI +381%) · MaxDD 9.61% · PF 1.25 · win 79–90%/ปี · 11,138 ไม้
+
+**เวอร์ชันเดิม — v1.14 / v1.15 Beta**
+
 | ไฟล์ | ระดับความเสี่ยง |
 |---|---|
 | `TradePilot_v1.14.ex5` | EA (compiled) |
 | `TradePilot_v1.14_lot001.set` | ต่ำ (lot 0.01) |
-| `TradePilot_v1.14_lot003.set` | กลาง (lot 0.03, แนะนำ) |
+| `TradePilot_v1.14_lot003.set` | กลาง (lot 0.03) |
 | `TradePilot_v1.14_lot005.set` | สูง (lot 0.05) |
 | `TradePilot_v1.14_lot007.set` | สูงมาก (lot 0.07) |
 
-ดูวิธีติดตั้งและตั้งค่าได้ที่ `release/คู่มือการใช้งาน-TradePilot-v1.14.txt`
+ดูวิธีติดตั้งและตั้งค่าได้ที่ `release/คู่มือการใช้งาน-TradePilot-v1.16.txt` (v1.16) หรือ `release/คู่มือการใช้งาน-TradePilot-v1.14.txt` (v1.14)
 
 ## หมายเหตุ
 
