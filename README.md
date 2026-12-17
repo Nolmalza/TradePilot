@@ -29,7 +29,7 @@ EA สำหรับ MetaTrader 5 ที่เทรด XAUUSD ได้ทั�
 | `TradePilot_v1.14_lot005.set` | สูง (lot 0.05) |
 | `TradePilot_v1.14_lot007.set` | สูงมาก (lot 0.07) |
 
-ดูวิธีติดตั้งและตั้งค่าได้ที่ `release/คู่มือการใช้งาน-TradePilot-v1.16.txt` (v1.16) หรือ `release/คู่มือการใช้งาน-TradePilot-v1.14.txt` (v1.14)
+ดูวิธีติดตั้งและตั้งค่าได้ที่คู่มือ HTML: [v1.16](ea/tradepilot-manual-v1.16.html) · [v1.14 / v1.15](ea/tradepilot-manual.html)
 
 ## หมายเหตุ
 
