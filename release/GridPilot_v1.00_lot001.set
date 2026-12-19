@@ -1,0 +1,23 @@
+; GridPilot v1.00 — ระดับต่ำ (base lot 0.01) · ค่าที่ backtest
+; กลยุทธ์: grid สองทิศทาง + martingale ×1.5 · ปิดฝั่งกำไรเร็ว $5 · basket TP $50
+; ผล Backtest อ้างอิง (Oct 2026, $10,000): ดูหน้าเว็บ ea/gridpilot.html
+; ⚠️ grid distance เป็นค่า point สำหรับ XAUUSD 2 จุดทศนิยม (KVB) — 50 point = $0.50
+InpAllowTester=false
+InpAllowBuy=true
+InpAllowSell=true
+InpFirstStep=50
+InpMinPriceDistance=50
+InpMoveStep=10
+InpDistanceBetweenOrders=50
+InpOrderLotsize=0.01
+InpMultiplyLotsizeBy=1.5
+InpRoundLotsizeToDecimals=2
+InpProfitClose2Directions=50.0
+InpProfitClose1Direction=50.0
+InpCloseSideProfit=5.0
+InpMagicNumber=777
+InpUseSessions=true
+InpDeleteOrders=true
+InpDeleteHour=20
+InpUseATRFilter=false
+InpUseADXFilter=false
