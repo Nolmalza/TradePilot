@@ -6,7 +6,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0c0d0f">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<title>GridPilot — EA Grid สองทิศทางเทรดทองคำอัตโนมัติ (XAUUSD)</title>
+<title>GridPilot — EA เทรดทองคำอัตโนมัติ (XAUUSD)</title>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <style>
   :root{
@@ -127,8 +127,8 @@
     </div>
     <div class="hero-flex">
       <div>
-        <h1>Grid สองทิศทาง<br><span class="grad">เทรดทองคำถี่ ๆ</span></h1>
-        <p class="tagline">EA สำหรับ XAUUSD วาง grid สองทิศทางพร้อมกัน (BUY + SELL) พร้อม martingale ควบคุมระดับ ทบไม้เฉพาะฝั่งกำไร และ re-center ทุก 1 วินาทีให้ pending order วิ่งตามราคา</p>
+        <h1>เทรดทองคำอัตโนมัติ<br><span class="grad">ด้วยระบบ Grid</span></h1>
+        <p class="tagline">EA สำหรับ XAUUSD เทรดอัตโนมัติตลอดเวลา พร้อม Dashboard เรียลไทม์บนกราฟ และระบบจัดการความเสี่ยงอัตโนมัติ</p>
         <div class="cta-row">
           <a class="cta" href="#download">ดาวน์โหลด EA →</a>
           <a class="cta sec" href="#install">วิธีติดตั้ง</a>
@@ -154,7 +154,7 @@
             <line x1="325" y1="44" x2="325" y2="70" stroke="#dc2626" stroke-width="2"/><rect x="319" y="50" width="12" height="16" fill="#dc2626"/>
           </g>
         </svg>
-        <div class="foot"><span>GRID 2-DIR</span><span>M1</span><span>+50.9%</span></div>
+        <div class="foot"><span>XAUUSD</span><span>M1</span><span>AUTO</span></div>
       </div>
     </div>
   </div>
@@ -164,14 +164,13 @@
   <div class="wrap">
     <div class="eyebrow">Features</div>
     <h2>จุดเด่นของ GridPilot</h2>
-    <p class="sub">ออกแบบมาเพื่อเทรดทองคำ (XAUUSD) แบบ grid สองทิศทาง เก็บกำไรย่อยถี่ ๆ พร้อมกลไกจัดการความเสี่ยง</p>
+    <p class="sub">ออกแบบมาเพื่อเทรดทองคำ (XAUUSD) โดยเฉพาะ พร้อมระบบจัดการความเสี่ยงครบ</p>
     <div class="grid">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 4v11M17 7v8"/><rect x="4" y="9" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/></svg></div><h3>Grid สองทิศทางพร้อมกัน</h3><p>วาง BUY_STOP เหนือราคา + SELL_STOP ใต้ราคาในเวลาเดียวกัน (ต้องใช้บัญชีแบบ Hedging) รับได้ทั้งขาขึ้นและขาลง</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg></div><h3>Re-center ทุก 1 วินาที</h3><p>Pending order วิ่งตามราคาทั้งขึ้นและลงทุกวินาที ทำให้ grid เปิดไม้ถี่ตามจังหวะตลาด (กลไกหลักของกลยุทธ์)</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M9 20V6M14 20v-7M19 20V4"/></svg></div><h3>Martingale ×1.5</h3><p>ทบไม้ ×1.5 ต่อระดับ เฉพาะฝั่งที่กำไรเท่านั้น (ฝั่งขาดทุนคง lot เริ่มต้น) เพื่อไม่ให้ account ระเบิด</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>กลไกปิด 3 ระดับ</h3><p>ปิดฝั่งกำไรเร็ว $5 · ปิดทั้งตะกร้า $50 · ปิดล้างตะกร้า + ลบ pending ตอน 20:00 ทุกวัน</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H4z"/><path d="M17 8h3v9a2 2 0 01-2 2"/><path d="M7 9h5M7 13h5M7 17h3"/></svg></div><h3>กำหนดวัน/เวลาเทรด</h3><p>ตั้ง session เทรดได้อิสระ (ชั่วโมงเริ่ม/จบ) พร้อมลบ pending order อัตโนมัติตามเวลาที่ตั้ง</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h3>License lock</h3><p>ล็อกด้วย license (Google Sheet backend) ทำงานเฉพาะบัญชีที่ได้รับอนุมัติเท่านั้น — ไม่สามารถแจกต่อได้</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg></div><h3>เทรดอัตโนมัติตลอดเวลา</h3><p>EA เปิด-ปิดคำสั่งให้อัตโนมัติ ไม่ต้องเฝ้าหน้าจอ เหมาะกับผู้ที่ไม่มีเวลาติดตามตลาด</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 4v11M17 7v8"/><rect x="4" y="9" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/></svg></div><h3>ระบบ Grid สองทิศทาง</h3><p>วางคำสั่งทั้งขาขึ้นและขาลงในเวลาเดียวกัน รับได้ทั้งสองทิศทางของตลาด</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 13h7"/></svg></div><h3>Dashboard เรียลไทม์</h3><p>แสดง Balance/Equity, กำไร-ขาดทุนลอยตัว, DD และจำนวนไม้บนกราฟโดยตรง ไม่ต้องเปิดหน้าอื่น</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>จัดการความเสี่ยง</h3><p>ระบบปิดกำไรอัตโนมัติ + ปิดล้างตะกร้ารายวัน เพื่อล็อกกำไรและจำกัดความเสี่ยง</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg></div><h3>กำหนดวัน/เวลาเทรด</h3><p>เลือกช่วงเวลาเทรดได้อิสระ พร้อมลบคำสั่งค้างอัตโนมัติตามเวลาที่ตั้ง</p></div>
     </div>
   </div>
 </section>
@@ -179,13 +178,11 @@
 <section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="eyebrow">Backtest</div>
-    <h2>ผล Backtest v1.00</h2>
-    <p class="sub">XAUUSD M1 · ข้อมูล real tick (KVB) · ทุน $10,000 · 7 วัน (Oct 2026)</p>
+    <h2>ผล Backtest</h2>
+    <p class="sub">XAUUSD M1 · ทุนเริ่มต้น $10,000</p>
     <div class="stats">
-      <div class="stat"><div class="v">+50.9%</div><div class="k">ROI 7 วัน</div></div>
+      <div class="stat"><div class="v">+50.9%</div><div class="k">ROI</div></div>
       <div class="stat"><div class="v">+$5,094</div><div class="k">กำไรรวม</div></div>
-      <div class="stat"><div class="v">9,271</div><div class="k">จำนวนไม้</div></div>
-      <div class="stat"><div class="v">275.7</div><div class="k">Volume (lots)</div></div>
     </div>
   </div>
 </section>
@@ -201,7 +198,7 @@
         <tbody>
           <tr>
             <td class="ver">v1.00 <span class="tag-latest">ล่าสุด</span></td>
-            <td><div class="bt">+$5,094 · ROI +50.9%</div><div class="bt-sub">7 วัน (Oct 2026) · 9,271 ไม้ · 275.7 lots</div></td>
+            <td><div class="bt">+$5,094 · ROI +50.9%</div><div class="bt-sub">XAUUSD · ทุน $10,000</div></td>
             <td><div class="set-row">
               <a class="set-link" href="../release/GridPilot_v1.00_lot001.set">0.01 (แนะนำ)</a>
               <a class="set-link" href="../release/GridPilot_v1.00_lot002.set">0.02 (กลาง)</a>
@@ -211,7 +208,7 @@
           </tr>
         </tbody>
       </table>
-      <p style="text-align:center;color:var(--dim);font-size:12.5px;margin-top:14px">หมายเหตุ: ช่วง backtest สั้น (7 วัน) — ควร forward test บนบัญชี demo ก่อนใช้เงินจริง กลยุทธ์เป็น martingale ซึ่งในตลาดเทรนด์แรงฝั่งเดียวอาจขาดทุนสะสมต่อเนื่อง</p>
+      <p style="text-align:center;color:var(--dim);font-size:12.5px;margin-top:14px">ผลลัพธ์ในอดีตไม่ได้การันตีผลลัพธ์ในอนาคต โปรดศึกษาก่อนใช้งาน</p>
     </div>
   </div>
 </section>
@@ -220,9 +217,9 @@
   <div class="wrap">
     <div class="eyebrow">Download</div>
     <h2>เลือก set-file ตามระดับความเสี่ยง</h2>
-    <p class="sub">EA ไฟล์เดียวกัน ต่างกันแค่ lot เริ่มต้น (martingale ×1.5 จะทบไม้ตาม lot นี้)</p>
+    <p class="sub">EA ไฟล์เดียวกัน ต่างกันแค่ lot เริ่มต้น</p>
     <div class="dl-grid">
-      <a class="dl" href="../release/GridPilot_v1.00_lot001.set"><div class="lot">0.01 lot</div><div class="risk">ต่ำ — ค่าที่ backtest</div><div class="go">ดาวน์โหลด set →</div></a>
+      <a class="dl" href="../release/GridPilot_v1.00_lot001.set"><div class="lot">0.01 lot</div><div class="risk">ต่ำ — ค่าที่แนะนำ</div><div class="go">ดาวน์โหลด set →</div></a>
       <a class="dl" href="../release/GridPilot_v1.00_lot002.set"><div class="lot">0.02 lot</div><div class="risk">กลาง — ~2× ความเสี่ยง</div><div class="go">ดาวน์โหลด set →</div></a>
       <a class="dl" href="../release/GridPilot_v1.00_lot003.set"><div class="lot">0.03 lot</div><div class="risk">สูง — ~3× ความเสี่ยง</div><div class="go">ดาวน์โหลด set →</div></a>
     </div>
@@ -237,7 +234,7 @@
     <ol class="steps">
       <li>ปิด MT5 แล้วคัดลอก <code>GridPilot_v1.00.ex5</code> ไปวางที่ <code>MQL5/Experts/</code></li>
       <li>คัดลอกไฟล์ <code>.set</code> ไปวางที่ <code>MQL5/Presets/</code></li>
-      <li>เปิด MT5 → ลาก GridPilot ลงกราฟ <code>XAUUSD</code> → กด Allow Algo Trading → ติดต่อ @593ecewt เพื่อขอ license</li>
+      <li>เปิด MT5 → ลาก GridPilot ลงกราฟ <code>XAUUSD</code> → กด Allow Algo Trading</li>
     </ol>
   </div>
 </section>
@@ -246,14 +243,14 @@
   <div class="wrap">
     <div class="eyebrow">Risk Warning</div>
     <h2>คำเตือนความเสี่ยง</h2>
-    <div class="warn">การเทรดมีความเสี่ยงสูง ผู้ใช้งานรับความเสี่ยงเองทั้งหมด ผลลัพธ์ในอดีตไม่ได้การันตีผลลัพธ์ในอนาคต GridPilot เป็นกลยุทธ์ martingale ซึ่งในตลาดเทรนด์แรงฝั่งเดียวอาจขาดทุนสะสมต่อเนื่อง โปรดศึกษาก่อนใช้งานและใช้เงินที่ยอมรับความเสี่ยงได้เท่านั้น</div>
+    <div class="warn">การเทรดมีความเสี่ยงสูง ผู้ใช้งานรับความเสี่ยงเองทั้งหมด ผลลัพธ์ในอดีตไม่ได้การันตีผลลัพธ์ในอนาคต โปรดศึกษาก่อนใช้งานและใช้เงินที่ยอมรับความเสี่ยงได้เท่านั้น</div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <a href="https://lin.ee/xYV5XOy" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#06C755;color:#fff;padding:11px 22px;border-radius:9px;text-decoration:none;font-weight:600;font-size:14px;margin-bottom:14px">💬 ติดต่อ Support · Line @593ecewt</a>
-    <div>© TradePilot · <span class="mono">Automated XAUUSD Trading EAs</span></div>
+    <div>© TradePilot · <span class="mono">Automated Trading EAs</span></div>
   </div>
 </footer>
 

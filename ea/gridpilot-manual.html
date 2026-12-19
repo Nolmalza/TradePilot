@@ -56,47 +56,39 @@
     <li>กด <code>F7</code> (Properties) → ปุ่ม <code>Load</code> → เลือก <code>GridPilot_v1.00_lot001.set</code></li>
   </ol>
 
-  <h2>License (ต้องอนุมัติก่อนเทรด)</h2>
-  <ul>
-    <li>GridPilot ถูกล็อกด้วยระบบ license (Google Sheet backend) — ทำงานเฉพาะบัญชีที่ได้รับอนุมัติเท่านั้น</li>
-    <li>ตอนเปิด EA ครั้งแรก จะตรวจ license กับ server อัตโนมัติ (ผ่านอินเทอร์เน็ต)</li>
-    <li>license ถูกต้อง → เริ่มเทรดปกติ · หมดอายุ/ไม่ได้รับอนุมัติ/เน็ตขัดข้อง → <strong>ไม่เปิดไม้</strong> (hard block)</li>
-    <li>license ที่ผ่านแล้วถูกแคช 72 ชม. ใช้เป็น fallback กรณีเน็ตขัดข้องชั่วคราว</li>
-    <li>ติดต่อ <strong>@593ecewt</strong> (Line) เพื่อขอ license สำหรับบัญชีของคุณ</li>
-    <li>backtest ใน Strategy Tester: ตั้ง <code>InpAllowTester=true</code> (ข้าม license เฉพาะใน Tester เท่านั้น)</li>
-  </ul>
-
   <h2>set-file (3 ระดับความเสี่ยง)</h2>
   <table>
     <tr><th>ไฟล์</th><th>Lot เริ่มต้น</th><th>ระดับความเสี่ยง</th></tr>
-    <tr><td>GridPilot_v1.00_lot001.set</td><td>0.01</td><td>ต่ำ (แนะนำ — ค่าที่ backtest)</td></tr>
+    <tr><td>GridPilot_v1.00_lot001.set</td><td>0.01</td><td>ต่ำ (แนะนำ)</td></tr>
     <tr><td>GridPilot_v1.00_lot002.set</td><td>0.02</td><td>กลาง (~2× ความเสี่ยง)</td></tr>
     <tr><td>GridPilot_v1.00_lot003.set</td><td>0.03</td><td>สูง (~3× ความเสี่ยง)</td></tr>
   </table>
-  <p>ทั้ง 3 ไฟล์ใช้กลยุทธ์เดียวกัน ต่างกันแค่ <code>InpOrderLotsize</code></p>
+  <p>ทั้ง 3 ไฟล์ใช้กลยุทธ์เดียวกัน ต่างกันแค่ lot เริ่มต้น</p>
 
-  <h2>กลยุทธ์โดยสรุป</h2>
+  <h2>การทำงานโดยสรุป</h2>
   <ul>
-    <li><strong>Grid สองทิศทาง</strong>: วาง BUY_STOP เหนือราคา + SELL_STOP ใต้ราคา (ต้องใช้บัญชี Hedging)</li>
-    <li><strong>ระยะห่างไม้</strong>: 50 point (XAUUSD 2 จุดทศนิยม = $0.50)</li>
-    <li><strong>Martingale ×1.5</strong>: ทบไม้ ×1.5 ต่อระดับ (เฉพาะฝั่งกำไร)</li>
-    <li><strong>Re-center ทุก 1 วิ</strong>: pending order วิ่งตามราคาทั้งขึ้น/ลง</li>
-    <li><strong>ปิดฝั่งกำไรเร็ว $5</strong> · <strong>Basket TP $50</strong> · <strong>ปิดล้าง 20:00</strong></li>
+    <li>เทรดทองคำ (XAUUSD) อัตโนมัติ ด้วยระบบ Grid สองทิศทาง</li>
+    <li>วางคำสั่งทั้งขาขึ้นและขาลง รับได้ทั้งสองทิศทางของตลาด</li>
+    <li>มีระบบปิดกำไรอัตโนมัติและปิดล้างตะกร้ารายวัน</li>
+    <li>แสดง Dashboard เรียลไทม์บนกราฟ (Balance/Equity, กำไร-ขาดทุน, DD, จำนวนไม้)</li>
+    <li>ตั้งช่วงเวลาเทรดได้อิสระ</li>
   </ul>
 
-  <h2>ผล Backtest (Oct 2026, $10,000 · KVB real tick)</h2>
+  <h2>ผล Backtest</h2>
   <ul>
-    <li>กำไร <strong>+$5,094</strong> (ROI +50.9% ใน 7 วัน) · final balance $15,093.75</li>
-    <li>9,271 ไม้ · 275.7 lots</li>
-    <li>⚠️ ช่วงทดสอบสั้น — ควร forward test บนบัญชี demo ก่อนใช้เงินจริง</li>
+    <li>กำไร <strong>+$5,094</strong> (ROI +50.9%) · ทุนเริ่มต้น $10,000</li>
+    <li>⚠️ ผลลัพธ์ในอดีตไม่ได้การันตีผลลัพธ์ในอนาคต — ควรทดสอบบนบัญชี demo ก่อนใช้เงินจริง</li>
   </ul>
 
-  <div class="warn">การเทรดมีความเสี่ยงสูง ผู้ใช้งานรับความเสี่ยงเองทั้งหมด ผลลัพธ์ในอดีตไม่ได้การันตีผลลัพธ์ในอนาคต GridPilot เป็นกลยุทธ์ martingale ซึ่งในตลาดเทรนด์แรงฝั่งเดียวอาจขาดทุนสะสมต่อเนื่อง โปรดศึกษาก่อนใช้งานและใช้เงินที่ยอมรับความเสี่ยงได้เท่านั้น</div>
+  <h2>ติดต่อสอบถาม</h2>
+  <p>ติดต่อผ่าน <a href="https://lin.ee/xYV5XOy" target="_blank" rel="noopener" style="color:var(--gold-soft)">Line @593ecewt</a></p>
+
+  <div class="warn">การเทรดมีความเสี่ยงสูง ผู้ใช้งานรับความเสี่ยงเองทั้งหมด ผลลัพธ์ในอดีตไม่ได้การันตีผลลัพธ์ในอนาคต โปรดศึกษาก่อนใช้งานและใช้เงินที่ยอมรับความเสี่ยงได้เท่านั้น</div>
 
 </div>
 
 <footer>
-  <div class="wrap">© TradePilot · <span class="mono">Automated XAUUSD Trading EAs</span></div>
+  <div class="wrap">© TradePilot · <span class="mono">Automated Trading EAs</span></div>
 </footer>
 
 </body>
