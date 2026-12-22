@@ -1,7 +1,6 @@
 ; GridPilot v1.00 — ระดับกลาง (base lot 0.02) · ~2× ความเสี่ยงจาก lot 0.01
 ; เป็นการปรับสัดส่วน linear จาก config ที่ backtest (lot 0.01) — เปลี่ยนเฉพาะ InpOrderLotsize
 ; ⚠️ grid distance เป็นค่า point สำหรับ XAUUSD 2 จุดทศนิยม (KVB) — 50 point = $0.50
-InpAllowTester=false
 InpAllowBuy=true
 InpAllowSell=true
 InpFirstStep=50

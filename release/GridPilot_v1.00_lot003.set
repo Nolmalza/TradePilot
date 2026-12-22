@@ -1,7 +1,6 @@
 ; GridPilot v1.00 — ระดับสูง (base lot 0.03) · ~3× ความเสี่ยงจาก lot 0.01
 ; เป็นการปรับสัดส่วน linear จาก config ที่ backtest (lot 0.01) — เปลี่ยนเฉพาะ InpOrderLotsize
 ; ⚠️ lot สูงขึ้น = ความเสี่ยงสูงขึ้น โปรดประเมินทุนก่อนใช้ (martingale ×1.5 ทบไม้ไว)
-InpAllowTester=false
 InpAllowBuy=true
 InpAllowSell=true
 InpFirstStep=50
