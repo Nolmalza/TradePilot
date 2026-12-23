@@ -1,20 +1,20 @@
-# คู่มือการใช้งาน — GridPilot v1.00
+# คู่มือการใช้งาน — GridPilot v1.01
 
 ## วิธีติดตั้ง (MT5)
 
 1. ปิด MT5
-2. คัดลอกไฟล์ `GridPilot_v1.00.ex5` ไปวางที่ `MQL5/Experts/`
-3. คัดลอกไฟล์ set (`GridPilot_v1.00_lot001.set`) ไปวางที่ `MQL5/Presets/`
+2. คัดลอกไฟล์ `GridPilot_v1.01.ex5` ไปวางที่ `MQL5/Experts/`
+3. คัดลอกไฟล์ set (`GridPilot_v1.01_lot001.set`) ไปวางที่ `MQL5/Presets/`
 4. เปิด MT5 → ลาก GridPilot ลงกราฟ XAUUSD → กด "Allow Algo Trading"
-5. กด `F7` (Properties) → ปุ่ม `Load` → เลือก `GridPilot_v1.00_lot001.set`
+5. กด `F7` (Properties) → ปุ่ม `Load` → เลือก `GridPilot_v1.01_lot001.set`
 
 ## set-file (3 ระดับความเสี่ยง)
 
 | ไฟล์ | Lot เริ่มต้น | ระดับความเสี่ยง |
 |---|---|---|
-| GridPilot_v1.00_lot001.set | 0.01 | ต่ำ (แนะนำ) |
-| GridPilot_v1.00_lot002.set | 0.02 | กลาง (~2× ความเสี่ยง) |
-| GridPilot_v1.00_lot003.set | 0.03 | สูง (~3× ความเสี่ยง) |
+| GridPilot_v1.01_lot001.set | 0.01 | ต่ำ (แนะนำ) |
+| GridPilot_v1.01_lot002.set | 0.02 | กลาง (~2× ความเสี่ยง) |
+| GridPilot_v1.01_lot003.set | 0.03 | สูง (~3× ความเสี่ยง) |
 
 ทั้ง 3 ไฟล์ใช้กลยุทธ์เดียวกัน ต่างกันแค่ lot เริ่มต้น
 
