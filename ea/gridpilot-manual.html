@@ -41,7 +41,7 @@
       <div class="brand"><a href="gridpilot.html"><span class="mark">GP</span> GridPilot</a></div>
       <a class="back" href="gridpilot.html">← กลับหน้า GridPilot</a>
     </div>
-    <h1>คู่มือการใช้งาน GridPilot v1.01</h1>
+    <h1>คู่มือการใช้งาน GridPilot v1.03</h1>
   </div>
 </header>
 
@@ -50,33 +50,32 @@
   <h2>วิธีติดตั้ง (MT5)</h2>
   <ol>
     <li>ปิด MT5</li>
-    <li>คัดลอกไฟล์ <code>GridPilot_v1.01.ex5</code> ไปวางที่ <code>MQL5/Experts/</code></li>
-    <li>คัดลอกไฟล์ set (<code>GridPilot_v1.01_lot001.set</code>) ไปวางที่ <code>MQL5/Presets/</code></li>
+    <li>คัดลอกไฟล์ <code>GridPilot_v1.03.ex5</code> ไปวางที่ <code>MQL5/Experts/</code></li>
+    <li>คัดลอกไฟล์ set (<code>GridPilot_v1.03_lot001.set</code>) ไปวางที่ <code>MQL5/Presets/</code></li>
     <li>เปิด MT5 → ลาก GridPilot ลงกราฟ XAUUSD → กด "Allow Algo Trading"</li>
-    <li>กด <code>F7</code> (Properties) → ปุ่ม <code>Load</code> → เลือก <code>GridPilot_v1.01_lot001.set</code></li>
+    <li>กด <code>F7</code> (Properties) → ปุ่ม <code>Load</code> → เลือก <code>GridPilot_v1.03_lot001.set</code></li>
   </ol>
 
-  <h2>set-file (3 ระดับความเสี่ยง)</h2>
+  <h2>set-file</h2>
   <table>
     <tr><th>ไฟล์</th><th>Lot เริ่มต้น</th><th>ระดับความเสี่ยง</th></tr>
-    <tr><td>GridPilot_v1.01_lot001.set</td><td>0.01</td><td>ต่ำ (แนะนำ)</td></tr>
-    <tr><td>GridPilot_v1.01_lot002.set</td><td>0.02</td><td>กลาง (~2× ความเสี่ยง)</td></tr>
-    <tr><td>GridPilot_v1.01_lot003.set</td><td>0.03</td><td>สูง (~3× ความเสี่ยง)</td></tr>
+    <tr><td>GridPilot_v1.03_lot001.set</td><td>0.01</td><td>ต่ำ (แนะนำ)</td></tr>
   </table>
-  <p>ทั้ง 3 ไฟล์ใช้กลยุทธ์เดียวกัน ต่างกันแค่ lot เริ่มต้น</p>
+  <p>ค่าที่ backtest แล้ว — TP $400 · Daily Loss Cap $300</p>
 
   <h2>การทำงานโดยสรุป</h2>
   <ul>
     <li>เทรดทองคำ (XAUUSD) อัตโนมัติ ด้วยระบบ Grid สองทิศทาง</li>
     <li>วางคำสั่งทั้งขาขึ้นและขาลง รับได้ทั้งสองทิศทางของตลาด</li>
-    <li>มีระบบปิดกำไรอัตโนมัติและปิดล้างตะกร้ารายวัน</li>
+    <li>Martingale ×1.5 (เพิ่ม lot ทุกไม้ — ถัวเฉลี่ยลง)</li>
+    <li>Basket TP $400 + Daily Loss Cap $300 (ตัดขาดทุนรายวัน กันระเบิด)</li>
     <li>แสดง Dashboard เรียลไทม์บนกราฟ (Balance/Equity, กำไร-ขาดทุน, DD, จำนวนไม้)</li>
     <li>ตั้งช่วงเวลาเทรดได้อิสระ</li>
   </ul>
 
   <h2>ผล Backtest</h2>
   <ul>
-    <li>กำไร <strong>+$5,094</strong> (ROI +50.9%) · ทุนเริ่มต้น $10,000</li>
+    <li>กำไร <strong>+$3,829</strong> (ROI +38.3%) · ทุนเริ่มต้น $10,000 · ทั้งปี 2026 · รอด 50/50 สัปดาห์ · ระเบิด 0</li>
     <li>⚠️ ผลลัพธ์ในอดีตไม่ได้การันตีผลลัพธ์ในอนาคต — ควรทดสอบบนบัญชี demo ก่อนใช้เงินจริง</li>
   </ul>
 
