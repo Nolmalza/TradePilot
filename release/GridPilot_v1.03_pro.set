@@ -1,0 +1,23 @@
+; GridPilot v1.03 — โหมดกำไรสูง (Pro)
+; กลยุทธ์: grid สองทิศทาง + martingale ×1.5 + Daily Loss Cap $1,000 · basket TP $400
+; ⚠️ ความเสี่ยงสูงกว่าโหมดมาตรฐาน — ใช้ทุนหนา / ยอมรับ DD สูงได้
+; ⚠️ grid distance ปรับอัตโนมัติตามทศนิยมโบรก (2dp/3dp) — 50 = $0.50 เสมอ
+InpAllowBuy=true
+InpAllowSell=true
+InpFirstStep=50
+InpMinPriceDistance=50
+InpMoveStep=10
+InpDistanceBetweenOrders=50
+InpOrderLotsize=0.10
+InpMultiplyLotsizeBy=1.5
+InpRoundLotsizeToDecimals=2
+InpProfitClose2Directions=400.0
+InpProfitClose1Direction=400.0
+InpCloseSideProfit=5.0
+InpMagicNumber=777
+InpUseSessions=true
+InpDeleteOrders=true
+InpDeleteHour=20
+InpDailyLossCap=1000.0
+InpUseATRFilter=false
+InpUseADXFilter=false
