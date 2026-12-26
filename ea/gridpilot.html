@@ -86,6 +86,20 @@
 
   .warn{background:rgba(234,179,8,.07);border:1px solid rgba(234,179,8,.3);border-radius:12px;padding:20px;color:var(--amber);font-size:14px;margin-top:24px}
 
+  /* dashboard (drawn) */
+  .dash-wrap{display:flex;justify-content:center;margin-top:8px}
+  .dash{background:#0e0f12;border:1px solid var(--line2);border-radius:14px;width:100%;max-width:520px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.5);font-family:'IBM Plex Mono';font-size:13px}
+  .dash .dhead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--gold-soft)}
+  .dash .dhead .dot{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+  .dash .dbody{padding:14px 16px;display:grid;gap:6px}
+  .dash .row{display:flex;justify-content:space-between;align-items:center}
+  .dash .row .k{color:var(--muted)} .dash .row .v{color:var(--txt)}
+  .dash .row .v.up{color:var(--up)} .dash .row .v.down{color:var(--down)} .dash .row .v.gold{color:var(--gold-soft)}
+  .dash .btns{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+  .dash .btn{flex:1;text-align:center;padding:8px 0;border-radius:7px;font-size:12px;font-weight:600;border:1px solid var(--line2);color:var(--muted)}
+  .dash .btn.buy{color:var(--up);border-color:rgba(22,163,74,.4)} .dash .btn.sell{color:var(--down);border-color:rgba(220,38,38,.4)} .dash .btn.all{color:var(--gold-soft);border-color:rgba(212,160,23,.4)}
+
   /* version history table */
   .vpanel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;max-width:960px;margin:0 auto}
   .vtable{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
@@ -164,9 +178,23 @@
   <div class="wrap">
     <div class="eyebrow">Dashboard</div>
     <h2>Dashboard เรียลไทม์บนกราฟ</h2>
-    <p class="sub">แสดง Balance / Equity / Floating P/L / DD / จำนวนไม้ อัปเดตทุก tick</p>
-    <div style="text-align:center;max-width:960px;margin:0 auto">
-      <img src="gridpilot-dashboard.png" alt="GridPilot Dashboard เรียลไทม์" style="width:100%;border-radius:12px;border:1px solid var(--line)" loading="lazy">
+    <p class="sub">แสดงสถานะการเทรดทั้งหมดบนกราฟโดยตรง ไม่ต้องเปิดหน้าอื่น</p>
+    <div class="dash-wrap">
+      <div class="dash">
+        <div class="dhead"><span class="dot"></span> GridPilot · XAUUSD</div>
+        <div class="dbody">
+          <div class="row"><span class="k">Balance / Equity</span><span class="v">10,000.00 / 10,214.50</span></div>
+          <div class="row"><span class="k">Floating P/L</span><span class="v up">+214.50</span></div>
+          <div class="row"><span class="k">Current DD</span><span class="v">2.14%</span></div>
+          <div class="row"><span class="k">Positions</span><span class="v gold">3 (Buy 3 / Sell 0)</span></div>
+          <div class="row"><span class="k">Session</span><span class="v up">ON</span></div>
+        </div>
+        <div class="btns">
+          <span class="btn buy">Close Buy</span>
+          <span class="btn sell">Close Sell</span>
+          <span class="btn all">Close All</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
